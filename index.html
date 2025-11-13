@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PNG to HTML + PDF Download</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f3f3f3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    background: white;
+    padding: 20mm;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    position: relative;
+  }
+
+  .image-container {
+    position: relative;
+    width: 100%;
+  }
+
+  .image-container img {
+    width: 100%;
+    height: auto;
+    border: 1px solid #ccc;
+    display: block;
+  }
+
+  /* Green button over image (center-right) */
+  .btn {
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    background: #28a745; /* Green */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    transition: background 0.3s ease;
+  }
+
+  .btn:hover {
+    background: #1e7e34; /* Darker green on hover */
+  }
+
+  .footer {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.05;
+    font-size: 60px;
+    font-weight: bold;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="watermark">CONFIDENTIAL</div>
+
+  <div class="image-container">
+    <img src="image.png" alt="PNG Preview">
+
+    <!-- Green download button -->
+    <button class="btn" onclick="downloadPDF()">PDF Storage</button>
+  </div>
+
+  <div class="footer">
+    <p>All Rights Reserved © 2025</p>
+  </div>
+</div>
+
+<script>
+function downloadPDF() {
+  const link = document.createElement('a');
+  link.href = 'document.pdf'; 
+  link.download = 'YourFile.pdf'; 
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+</script>
+
+</body>
+</html>
